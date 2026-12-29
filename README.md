@@ -151,6 +151,7 @@ From that Markdown source, have the agent extract and format targeted bullets in
 
 ```text
 Inspection & Diagnostics:
+  --version           Print the builder version and exit
   --summary, -s       Print overview tree of roles, entries, and bullet IDs with char counts
   --lint              Run JSON Schema validation and bullet density diagnostics
   --list              List active resume role profiles and selected projects

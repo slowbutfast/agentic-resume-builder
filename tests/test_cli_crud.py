@@ -8,6 +8,7 @@ import sys
 import json
 import subprocess
 import shutil
+import re
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD_SCRIPT = os.path.join(BASE_DIR, "build_resume.py")
@@ -35,6 +36,11 @@ def test_help():
     assert "--summary" in out or "-s" in out, "--summary missing in --help"
     assert "--role" in out, "--role missing in --help"
     print("  ✅ --help passed")
+
+def test_version():
+    code, out, err = run_cmd(["--version"])
+    assert code == 0, f"--version failed: {err}"
+    assert re.fullmatch(r"agentic-resume-builder \d+\.\d+\.\d+", out.strip()), out
 
 def test_summary():
     print("Testing --summary...")
@@ -121,6 +127,7 @@ def main():
     setup_backup()
     try:
         test_help()
+        test_version()
         test_summary()
         test_role_crud_and_single_build()
         test_entry_and_bullet_crud()

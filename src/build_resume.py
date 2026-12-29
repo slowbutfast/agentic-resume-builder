@@ -19,6 +19,7 @@ from lint_schema import lint_resume_bank
 from generate_resumes import main as run_build, DATA_DIR
 
 SCHEMA_PATH = os.path.join(DATA_DIR, "resume_bank.schema.json")
+__version__ = "0.1.0"
 BANK_PATH = os.path.join(DATA_DIR, "resume_bank.json")
 
 def load_bank_data():
@@ -343,7 +344,8 @@ def main_cli():
   python3 build_resume.py --edit-bullet cache_perf --text "Engineered an in-memory cache reducing query latencies by 93%..."
   python3 build_resume.py --delete-bullet cache_perf
 
-  # 6. Schema Linting & Help
+  # 6. Inspection & Diagnostics
+  python3 build_resume.py --version
   python3 build_resume.py --lint
   python3 build_resume.py --schema
 
@@ -354,6 +356,8 @@ def main_cli():
     )
 
     # Inspection & Compilation Flags
+    parser.add_argument("--version", action="version", version=f"agentic-resume-builder {__version__}",
+                        help="Print the builder version and exit")
     parser.add_argument("-s", "--summary", action="store_true", help="Print summary hierarchy of roles, entries, and bullet IDs with character counts")
     parser.add_argument("--role", type=str, help="Build only the specified tailored resume role configuration (e.g. --role swe)")
     parser.add_argument("--lint", action="store_true", help="Run JSON Schema validation and bullet density checks")
