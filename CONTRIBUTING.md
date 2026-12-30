@@ -10,7 +10,7 @@ cd agentic-resume-builder
 pip install -r requirements.txt
 ```
 
-You'll also need `pdflatex` and `pdftoppm` on your `PATH` — see [Prerequisites](README.md#prerequisites) in the README.
+You'll also need `pdflatex`, `pdftoppm` and `pdfinfo` on your `PATH` — see [Prerequisites](README.md#prerequisites) in the README.
 
 Verify your checkout works before changing anything:
 

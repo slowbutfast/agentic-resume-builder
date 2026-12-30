@@ -8,8 +8,12 @@ import sys
 import json
 import subprocess
 import shutil
+from unittest.mock import patch
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE_DIR, "src"))
+from generate_resumes import check_system_binaries
+
 BUILD_SCRIPT = os.path.join(BASE_DIR, "build_resume.py")
 DATA_BANK = os.path.join(BASE_DIR, "data", "resume_bank.json")
 BACKUP_BANK = os.path.join(BASE_DIR, "data", "resume_bank.json.bak")
@@ -43,6 +47,20 @@ def test_summary():
     assert "experience_bank" in out.lower() or "experience" in out.lower(), "--summary output missing experiences"
     assert "project_bank" in out.lower() or "project" in out.lower(), "--summary output missing projects"
     print("  ✅ --summary passed")
+
+def test_missing_pdfinfo():
+    print("Testing missing pdfinfo...")
+    with patch("shutil.which", side_effect=lambda name: None if name == "pdfinfo" else name):
+        try:
+            check_system_binaries()
+        except SystemExit as error:
+            message = str(error)
+            assert "Missing required system binaries" in message
+            assert "pdfinfo" in message and "poppler-utils" in message
+            assert "pdflatex" not in message and "pdftoppm" not in message
+        else:
+            raise AssertionError("Preflight passed without pdfinfo")
+    print("  ✅ Missing pdfinfo reported")
 
 def test_role_crud_and_single_build():
     print("Testing Role CRUD & --role build...")
@@ -122,6 +140,7 @@ def main():
     try:
         test_help()
         test_summary()
+        test_missing_pdfinfo()
         test_role_crud_and_single_build()
         test_entry_and_bullet_crud()
         test_sanitize_build()

@@ -287,9 +287,11 @@ def check_system_binaries():
     """Fails early with install hints if the LaTeX toolchain is missing."""
     import shutil
 
+    poppler_hint = "macOS: brew install poppler | Debian/Ubuntu: sudo apt install poppler-utils"
     hints = {
         "pdflatex": "macOS: brew install --cask mactex-no-gui | Debian/Ubuntu: sudo apt install texlive-latex-extra | Windows: https://miktex.org/download",
-        "pdftoppm": "macOS: brew install poppler | Debian/Ubuntu: sudo apt install poppler-utils",
+        "pdftoppm": poppler_hint,
+        "pdfinfo": poppler_hint,
     }
     missing = [b for b in hints if shutil.which(b) is None]
     if missing:

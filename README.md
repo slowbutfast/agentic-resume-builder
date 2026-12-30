@@ -19,10 +19,11 @@ Rather than forcing developers into rigid web forms or third-party SaaS tools, t
 | Python 3.9+ | Runs the CLI and build engine | Preinstalled on most systems |
 | `pdflatex` | Compiles the LaTeX resume into PDF | **macOS**: `brew install --cask mactex-no-gui` · **Debian/Ubuntu**: `sudo apt install texlive-latex-extra` · **Windows**: [MiKTeX](https://miktex.org/download) |
 | `pdftoppm` | Renders 150 DPI PNG previews for agent inspection | **macOS**: `brew install poppler` · **Debian/Ubuntu**: `sudo apt install poppler-utils` |
+| `pdfinfo` | Checks the page count of each generated PDF | Included in the same Poppler package as `pdftoppm` |
 
-Verify the two binaries are on your `PATH` before building:
+Verify all three binaries are on your `PATH` before building:
 ```bash
-pdflatex --version && pdftoppm -v
+pdflatex --version && pdftoppm -v && pdfinfo -v
 ```
 
 > **On Windows**, the interpreter is usually `python` or `py`, not `python3`. Every command below is written as `python3` — substitute accordingly, or run them inside WSL.

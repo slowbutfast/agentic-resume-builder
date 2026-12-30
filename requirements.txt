@@ -3,7 +3,7 @@
 #
 # System prerequisites (not installable via pip) are listed in the README:
 #   - pdflatex  (TeX Live / MacTeX / MiKTeX)
-#   - pdftoppm  (poppler-utils)
+#   - pdftoppm and pdfinfo (poppler-utils)
 
 jsonschema>=4.0
 Pillow>=9.0
